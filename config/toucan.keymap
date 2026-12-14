@@ -253,6 +253,11 @@
             key-positions = <19 20 21>; // J K L
             bindings = <&kp LG(SPACE)>;
         };
+        combo_screenshot_option {
+            timeout-ms = <50>;
+            key-positions = <8 9 10>; // I O P
+            bindings = <&kp LA(LG(LS(N4)))>;
+        };
         combo_screenshot {
             timeout-ms = <10>;
             key-positions = <8 9>; // I O
