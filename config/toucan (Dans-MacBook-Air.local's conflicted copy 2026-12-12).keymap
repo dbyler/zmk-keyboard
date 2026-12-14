@@ -1,0 +1,328 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+// Layer definitions matching Voyager
+#define HYPER LS(LC(LA(LGUI)))
+#define BASE 0
+#define NUM  1
+#define SYM  2
+#define FUNC 3
+#define NAV  4
+#define MOUSE 5
+
+/ {
+    // Tap dance definitions (simplified from QMK version)
+    behaviors {
+        td_e: tap_dance_e {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <130>;
+            bindings = <&kp E>, <&kp E>, <&mo NAV>;
+        };
+
+		hyper_esc: hyper_esc {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <130>;
+            bindings = <&kp>, <&kp>;
+        };
+        
+        td_t: tap_dance_t {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <130>;
+            bindings = <&kp T>, <&kp T>, <&mo FUNC>;
+        };
+
+        td_g: tap_dance_g {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <130>;
+            bindings = <&kp G>, <&kp G>, <&mo NUM>;
+        };
+
+        td_del: tap_dance_del {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <130>;
+            bindings = <&kp DEL>, <&kp LA(DEL)>, <&kp LG(DEL)>;
+        };
+
+        // Hold-tap behaviors for dual function keys
+        ht_bspc_alt_bspc: hold_tap_bspc {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <100>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_c_copy: hold_tap_c_copy {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_v_paste: hold_tap_v_paste {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_b_space: hold_tap_b_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_h_num: hold_tap_h_num {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&to>, <&kp>;
+        };
+
+        ht_slash_bslh: hold_tap_slash {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_quote_minus: hold_tap_quote_minus {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <150>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_zero_space: hold_tap_zero_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Numbers layer: tap for a digit, hold for punctuation.
+        ht_number_punctuation: hold_tap_number_punctuation {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_grave_equal: hold_tap_grave_equal {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_star_option8: hold_tap_star_option8 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_escape_base: hold_tap_escape_base {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&to>, <&kp>;
+        };
+
+        ht_dot_base: hold_tap_dot_base {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&to>, <&kp>;
+        };
+
+        // Balanced layer-tap for G key (mo + kp, balanced flavor)
+        lt_bal: layer_tap_balanced {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <130>;
+            quick-tap-ms = <175>;
+            flavor = "balanced";
+            bindings = <&mo>, <&kp>;
+        };
+
+        // Home row mods (matching Voyager)
+        hml: homerow_mods_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <280>;
+            quick-tap-ms = <100>;
+            require-prior-idle-ms = <100>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 38 39 40 41>;
+            hold-trigger-on-release;
+		};
+
+        hmr: homerow_mods_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <280>;
+            quick-tap-ms = <100>;
+            require-prior-idle-ms = <100>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38>;
+            hold-trigger-on-release;
+		};
+
+        tcsl: thumb_cmd_space_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <220>;
+            quick-tap-ms = <100>;
+            require-prior-idle-ms = <50>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+
+	};
+
+    // Combos (matching Voyager)
+    combos {
+        compatible = "zmk,combos";
+        combo_launcher {
+            timeout-ms = <50>;
+            key-positions = <7 8 9>; // U I O
+            bindings = <&kp LA(LG(SPACE))>;
+        };
+        combo_spotlight_left {
+            timeout-ms = <50>;
+            key-positions = <14 15 16>; // S D F
+            bindings = <&kp LG(LS(SPACE))>;
+        };
+        combo_spotlight_right {
+            timeout-ms = <50>;
+            key-positions = <19 20 21>; // J K L
+            bindings = <&kp LG(SPACE)>;
+        };
+        combo_screenshot {
+            timeout-ms = <20>;
+            key-positions = <8 9>; // I O
+            bindings = <&kp LG(LS(N4))>;
+        };
+        combo_f1 {
+            timeout-ms = <20>;
+            key-positions = <2 3>; // W E
+            bindings = <&kp F1>;
+        };
+        combo_f2 {
+            timeout-ms = <20>;
+            key-positions = <3 4>; // E R
+            bindings = <&kp F2>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        // Layer 0: Base (QWERTY with home row mods)
+        // TODO: L hyper key; r hyper key; figure out =, `, outer thumb keys
+
+        base {
+            display-name = ">_<";
+            bindings = <
+                &kp TAB                         &kp Q        &kp W        &lt NAV E           &lt SYM R            &lt FUNC T           &kp Y            &lt SYM U         &kp I        &kp O        &kp P                     &kp DEL
+                &hyper_esc LC(LS(LA(LGUI))) ESC &hml LSFT A  &hml LCTL S  &hml LALT D         &hml LGUI F          &lt_bal NUM G        &ht_h_num NUM H  &hmr RGUI J       &hmr LALT K  &hmr RCTL L  &hmr RSFT SEMI            &ht_quote_minus MINUS APOS
+                &ht_bspc_alt_bspc LA(BSPC) BSPC &kp Z        &kp X        &ht_c_copy LG(C) C  &ht_v_paste LG(V) V  &ht_b_space SPACE B  &kp N            &kp M             &kp COMMA    &kp DOT      &ht_slash_bslh BSLH FSLH  &kp RALT
+                                                                          &kp GRAVE              &tcsl LSFT SPACE     &kp ENTER            &lt NAV BSPC     &lt NAV SPACE  &kp F5
+            >;
+        };
+
+        // Layer 1: Numbers/Math (right side)
+        numbers {
+            display-name = "0_0";
+            bindings = <
+                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4    &kp PLUS    &kp N7      &kp N8      &kp N9      &kp PRCNT   &kp BSLH
+                &ht_escape_base BASE ESC &trans &trans &trans &trans &trans                      &kp MINUS   &kp N4      &kp N5      &kp N6      &kp COLON   &kp EQUAL
+                &trans      &trans          &trans       &trans       &trans       &trans          &ht_dot_base BASE DOT &kp N1 &ht_number_punctuation COMMA N2 &ht_number_punctuation DOT N3 &trans &mt RALT ENTER
+                                                         &trans       &trans       &trans          &trans      &ht_zero_space SPACE N0 &trans
+            >;
+        };
+
+        // Layer 2: Symbols
+        symbols {
+            display-name = "*_*";
+            bindings = <
+                &trans &ht_grave_equal EQUAL GRAVE &trans &trans &trans &trans  &kp AMPS &trans &kp EXCL &ht_star_option8 LA(N8) STAR &kp PRCNT &trans
+                &trans          &kp AT  &trans  &kp LBRC  &kp RBRC  &trans      &kp HASH  &kp LBKT       &kp RBKT       &kp PIPE        &kp COLON  &trans
+                &trans          &trans  &trans  &trans    &trans    &trans      &kp DLLR  &mt LBRC LPAR  &mt RBRC RPAR  &kp CARET       &trans     &trans
+                                                &trans    &trans    &trans      &trans    &trans         &trans
+            >;
+        };
+
+        // Layer 3: Function Keys
+        function {
+            display-name = "F_<";
+            bindings = <
+                &trans      &trans      &trans      &trans      &trans      &trans          &kp F16     &kp F7      &kp F8      &kp F9      &kp F10     &kp F13
+                &trans      &trans      &trans      &trans      &trans      &trans          &kp F17     &kp F4      &kp F5      &kp F6      &kp F11     &kp F14
+                &trans      &trans      &trans      &trans      &trans      &trans          &kp F18     &kp F1      &kp F2      &kp F3      &kp F12     &kp F15
+                                                    &trans      &trans      &trans          &trans      &trans      &trans
+            >;
+        };
+
+        // Layer 4: Navigation/Media (skip RGB controls)
+        // Left upper row: previous, play/pause, next.
+        navigation {
+            display-name = ">_-";
+            bindings = <
+                &trans      &trans      &trans              &kp C_PREV          &kp C_PP            &kp C_NEXT      &kp C_VOL_DN    &kp C_VOL_UP    &kp C_PREV      &kp C_PP        &kp C_MUTE      &to BASE
+                &trans      &trans      &hml LCTL LEFT      &hml LALT DOWN      &hml LGUI RIGHT     &trans          &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &kp C_VOL_UP    &kp C_BRI_UP
+                &trans      &trans      &trans              &trans              &trans              &trans          &kp HOME        &kp PG_DN       &kp PG_UP       &kp END        &kp C_VOL_DN    &kp C_BRI_DN
+                                                            &trans              &trans              &trans          &trans          &trans          &trans
+            >;
+        };
+
+        // Layer 5: Mouse/Navigation (skip actual mouse keys, keep navigation)
+        // No base-layer activation is currently assigned.
+        mouse {
+            display-name = "MOUSE";
+            bindings = <
+                &trans      &kp LG(LS(R)) &trans    &trans      &trans      &trans          &kp LA(LG(A)) &trans    &trans      &trans      &trans      &kp F9
+                &trans      &trans      &trans      &kp UP      &trans      &kp LG(LC(UP))  &trans      &trans      &trans      &trans      &trans      &kp F10
+                &trans      &trans      &kp LEFT    &kp DOWN    &kp RIGHT   &kp LG(LC(DOWN)) &kp LEFT   &kp DOWN    &kp UP      &kp RIGHT   &trans      &kp F11
+                                                    &trans      &trans      &to BASE        &to BASE    &trans      &trans
+            >;
+        };
+    };
+};

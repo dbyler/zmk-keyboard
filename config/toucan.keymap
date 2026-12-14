@@ -61,6 +61,24 @@
             bindings = <&kp>, <&kp>;
         };
 
+        ht_z_undo: hold_tap_z_undo {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        ht_x_cut: hold_tap_x_cut {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
         ht_c_copy: hold_tap_c_copy {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -174,7 +192,7 @@
         lt_bal: layer_tap_balanced {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <130>;
+            tapping-term-ms = <80>;
             quick-tap-ms = <175>;
             flavor = "balanced";
             bindings = <&mo>, <&kp>;
@@ -186,7 +204,7 @@
             #binding-cells = <2>;
             tapping-term-ms = <280>;
             quick-tap-ms = <100>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <50>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 38 39 40 41>;
@@ -198,7 +216,7 @@
             #binding-cells = <2>;
             tapping-term-ms = <280>;
             quick-tap-ms = <100>;
-            require-prior-idle-ms = <100>;
+            require-prior-idle-ms = <50>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38>;
@@ -236,17 +254,22 @@
             bindings = <&kp LG(SPACE)>;
         };
         combo_screenshot {
-            timeout-ms = <20>;
+            timeout-ms = <10>;
             key-positions = <8 9>; // I O
             bindings = <&kp LG(LS(N4))>;
         };
+        combo_tab {
+            timeout-ms = <10>;
+            key-positions = <1 2>; // Q W
+            bindings = <&kp TAB>;
+        };
         combo_f1 {
-            timeout-ms = <20>;
+            timeout-ms = <10>;
             key-positions = <2 3>; // W E
             bindings = <&kp F1>;
         };
         combo_f2 {
-            timeout-ms = <20>;
+            timeout-ms = <10>;
             key-positions = <3 4>; // E R
             bindings = <&kp F2>;
         };
@@ -263,7 +286,7 @@
             bindings = <
                 &kp TAB                         &kp Q        &kp W        &lt NAV E           &lt SYM R            &lt FUNC T           &kp Y            &lt SYM U         &kp I        &kp O        &kp P                     &kp DEL
                 &hyper_esc LC(LS(LA(LGUI))) ESC &hml LSFT A  &hml LCTL S  &hml LALT D         &hml LGUI F          &lt_bal NUM G        &ht_h_num NUM H  &hmr RGUI J       &hmr LALT K  &hmr RCTL L  &hmr RSFT SEMI            &ht_quote_minus MINUS APOS
-                &ht_bspc_alt_bspc LA(BSPC) BSPC &kp Z        &kp X        &ht_c_copy LG(C) C  &ht_v_paste LG(V) V  &ht_b_space SPACE B  &kp N            &kp M             &kp COMMA    &kp DOT      &ht_slash_bslh BSLH FSLH  &kp RALT
+                &ht_bspc_alt_bspc LA(BSPC) BSPC &ht_z_undo LG(Z) Z  &ht_x_cut LG(X) X  &ht_c_copy LG(C) C  &ht_v_paste LG(V) V  &ht_b_space SPACE B  &kp N            &kp M             &kp COMMA    &kp DOT      &ht_slash_bslh BSLH FSLH  &kp RALT
                                                                           &kp GRAVE              &tcsl LSFT SPACE     &kp ENTER            &lt NAV BSPC     &lt NAV SPACE  &kp F5
             >;
         };
